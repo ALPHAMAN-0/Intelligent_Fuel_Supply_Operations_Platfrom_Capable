@@ -1,48 +1,49 @@
-# FuelOps documentation index
+# FuelOps: documentation
 
-FuelOps is a decision-support platform for a **simulated** fuel supply network. The docs in this folder describe
-the code as it is on 2026-12-05. Every fact comes from the code, the config files or the repository's own design
-notes. Items marked `(inferred)` are reasoning, not stated facts.
+FuelOps is a decision-support platform for a **simulated** fuel supply network. It watches the BUP Fuel Supply Simulator,
+forecasts stockouts, plans shipments with a linear program, and keeps a human in the loop before any allocation is
+submitted. It is written in Python 3.11 (FastAPI) with a static JavaScript console, and it runs with Docker Compose.
 
-## What is where
+## The five pillars
 
-| Folder or file | Holds | Start here |
-|----------------|-------|------------|
-| [architecture/](architecture/README.md) | arc42 architecture documentation, sections 01 to 12 | [architecture/README.md](architecture/README.md) |
-| [adr/](adr/README.md) | Architecture Decision Records (format: Nygard, adr.github.io) | [adr/README.md](adr/README.md) |
-| [requirements/](requirements/traceability-matrix.md) | Requirements traceability matrix (RTM) | [requirements/traceability-matrix.md](requirements/traceability-matrix.md) |
+| # | Pillar | What it answers | Start here |
+|---|--------|-----------------|------------|
+| 1 | Docs as Code | How these docs are written, reviewed and kept current | [01-docs-as-code](01-docs-as-code/README.md) |
+| 2 | arc42 | The whole architecture, in 12 standard sections | [02-arc42](02-arc42/README.md) |
+| 3 | C4 model | Architecture diagrams: context, containers, components, code | [03-c4-model](03-c4-model/README.md) |
+| 4 | ADR (MADR) | Why each significant technical decision was made | [04-adr](04-adr/README.md) |
+| 5 | RTM | Requirement, design, code and test, and the gaps | [05-rtm](05-rtm/README.md) |
 
-### Existing evidence and reference docs (kept as they were)
+## Where to start
 
-These files were written before this docs set. They are linked from the arc42 and RTM pages and are not copied.
+| You are | Read |
+|---------|------|
+| New to the project | [arc42 §1 Introduction](02-arc42/01-introduction-and-goals.md), then [C4 Level 1](03-c4-model/01-system-context.md) and [Level 2](03-c4-model/02-container.md) |
+| About to change the code | [Docs as Code guide](01-docs-as-code/README.md) and [ADR index](04-adr/README.md) |
+| Reviewing or testing | [Traceability matrix](05-rtm/README.md) |
+| Running or deploying it | [arc42 §7 Deployment view](02-arc42/07-deployment-view.md) and the [deployment diagram](03-c4-model/05-deployment.md) |
 
-| File | What it covers |
-|------|----------------|
-| [benchmark.md](benchmark.md) and [benchmark.json](benchmark.json) | Policy benchmark: no action, heuristic and planner replays |
-| [scenarios/](scenarios/) | Crisis scenario timelines and checks (five `.md` files with matching `.json` files) |
-| [resilience-evidence.md](resilience-evidence.md) | Map from each required failure to its mechanism, drill and tests |
-| [resilience-drills.md](resilience-drills.md) | Results of the live resilience drills |
-| [load-test-report.md](load-test-report.md) | Load test results and the explained saturation limit |
-| [model-selection.md](model-selection.md) | Why the structural demand forecast was chosen, and its data |
+## Other documentation
 
-### Root-level design documents (not moved)
+These files were written for the project, not by this documentation set. They are linked from the arc42 and RTM
+pages and are not copied. This set did not change them.
 
-| File | Purpose |
-|------|---------|
-| [../README.md](../README.md) | Quick start, operating loop, configuration, rollback |
-| [../architecture.md](../architecture.md) | Full design: context, services, runtime flows, data model, ADR table (numbered 001 to 014) |
-| [../plan.md](../plan.md) and [../plan.json](../plan.json) | Iterations, demo script, requirement tracker and decision log |
-| [../CLAUDE.md](../CLAUDE.md) | Hard rules and coding conventions for contributors |
+- [benchmark.md](benchmark.md) and [benchmark.json](benchmark.json): policy benchmark, with no-action, heuristic and planner replays
+- [scenarios/](scenarios/): crisis scenario timelines and checks (five `.md` files with matching `.json` files)
+- [resilience-evidence.md](resilience-evidence.md): map from each required failure to its mechanism, drill and tests
+- [resilience-drills.md](resilience-drills.md): results of the live resilience drills
+- [load-test-report.md](load-test-report.md): load test results and the explained saturation limit
+- [model-selection.md](model-selection.md): why the structural demand forecast was chosen, and its data
 
-## Docs as code
+Root-level documents, outside `docs/`:
 
-These rules apply to every change in this repository.
+- [../README.md](../README.md): quick start, operating loop, configuration, rollback
+- [../architecture.md](../architecture.md): the full design document, with its own ADR table (001 to 014)
+- [../plan.md](../plan.md): problem understanding, iterations and demo script
 
-1. Docs live in the repository next to the code they describe.
-2. Docs are Markdown. Diagrams are Mermaid, so they render on GitHub.
-3. A pull request that changes behaviour, architecture, configuration or requirements also changes the matching docs.
-4. A new architectural decision gets a new ADR in [adr/](adr/README.md). Never rewrite an accepted ADR. Supersede it
-   with a new one and set the old one's status to `superseded`.
-5. Every new requirement gets a row in the [traceability matrix](requirements/traceability-matrix.md).
-6. Docs never contain secrets. Configuration is described by variable name only, as in `.env.example`.
-7. Docs state only what the code and config show. Gaps are written down, not hidden.
+## Status
+
+| Generated | Commit | Scope |
+|-----------|--------|-------|
+| 2026-12-06 | `520e6ee` | Whole repository. Migrated the 2026-12-05 layout to the five pillars. Added C4 model, ADR-0007 and RTM rows FR-25 and NFR-16. Re-checked the facts against the code at this commit. |
+| 2026-12-05 | `520e6ee` | arc42, ADRs and RTM written in the earlier layout. |
